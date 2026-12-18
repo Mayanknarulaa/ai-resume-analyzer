@@ -1,6 +1,7 @@
 import type { Route } from "./+types/home";
 import Navbar from "../components/Navbar";
 import { resumes } from "../../constants/index";
+import ResumeCard from "~/components/ResumeCard";
 
 export function meta({}: Route.MetaArgs) {
   return [
@@ -19,11 +20,13 @@ export default function Home() {
     </div>
     </section>
 
-    <section>
+      {resumes.length > 0 && (
+      <div className="resumes-section">
       {resumes.map((resume) => (
-        <div><h1>{resume.jobTitle}</h1></div>
+        <ResumeCard key={resume.id} resume={resume} />
       ))}
-    </section>
+      </div>
+      )}
     
   </main>;
 }
